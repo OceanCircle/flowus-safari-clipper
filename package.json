@@ -1,0 +1,45 @@
+{
+  "name": "flowus-safari-clipper",
+  "version": "0.1.0",
+  "description": "将 Safari 网页正文预览并保存到 FlowUS 的开源网页扩展。",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && npm run build:extension",
+    "build:extension": "esbuild src/background/index.ts --bundle --format=iife --platform=browser --target=safari16.4 --outfile=dist/assets/background.js && esbuild src/content/index.ts --bundle --format=iife --platform=browser --target=safari16.4 --outfile=dist/assets/content-script.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run test && npm run build"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "turndown": "^7.2.1",
+    "turndown-plugin-gfm": "^1.0.2",
+    "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.326",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^24.3.0",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@types/turndown": "^5.0.5",
+    "@vitejs/plugin-react": "^4.7.0",
+    "esbuild": "^0.25.9",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7",
+    "vitest": "^3.2.4"
+  }
+}

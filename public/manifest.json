@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "FlowUS 剪藏",
+  "description": "提取当前网页正文，预览后保存到 FlowUS。",
+  "version": "0.1.0",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.flowus.cn/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "剪藏到 FlowUS"
+  },
+  "background": {
+    "scripts": [
+      "assets/background.js"
+    ],
+    "service_worker": "assets/background.js"
+  }
+}

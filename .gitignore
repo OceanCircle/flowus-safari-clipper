@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.build/
+.artifacts/
+coverage/
+.DS_Store
+
+# 本地任务记录
+PLAN.md
+task_plan.md
+progress.md
+findings.md
+
+# Xcode 用户与派生产物
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# 本地配置与签名材料
+.env
+.env.*
+!.env.example
+*.cer
+*.key
+*.mobileprovision
+*.p12
+*.provisionprofile
