@@ -15,8 +15,18 @@
     "http://*/*",
     "https://*/*"
   ],
+  "icons": {
+    "16": "icons/flowus-clipper-16.png",
+    "32": "icons/flowus-clipper-32.png",
+    "48": "icons/flowus-clipper-48.png",
+    "128": "icons/flowus-clipper-128.png"
+  },
   "action": {
-    "default_title": "剪藏到 FlowUS"
+    "default_title": "剪藏到 FlowUS",
+    "default_icon": {
+      "16": "icons/flowus-clipper-16.png",
+      "32": "icons/flowus-clipper-32.png"
+    }
   },
   "background": {
     "scripts": [

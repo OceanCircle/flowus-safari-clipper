@@ -1,10 +1,14 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { requestImagePermissions } from "../src/preview/extension";
 
 const manifest = JSON.parse(
   readFileSync(new URL("../public/manifest.json", import.meta.url), "utf8")
 ) as {
+  icons?: Record<string, string>;
+  action?: {
+    default_icon?: Record<string, string>;
+  };
   background?: {
     scripts?: string[];
     service_worker?: string;
@@ -17,6 +21,24 @@ describe("后台兼容性", () => {
       scripts: ["assets/background.js"],
       service_worker: "assets/background.js"
     });
+  });
+});
+
+describe("扩展图标", () => {
+  it("声明所有 Safari 与工具栏需要的图标资源", () => {
+    expect(manifest.icons).toEqual({
+      "16": "icons/flowus-clipper-16.png",
+      "32": "icons/flowus-clipper-32.png",
+      "48": "icons/flowus-clipper-48.png",
+      "128": "icons/flowus-clipper-128.png"
+    });
+    expect(manifest.action?.default_icon).toEqual({
+      "16": "icons/flowus-clipper-16.png",
+      "32": "icons/flowus-clipper-32.png"
+    });
+    for (const path of Object.values(manifest.icons ?? {})) {
+      expect(existsSync(new URL(`../public/${path}`, import.meta.url))).toBe(true);
+    }
   });
 });
 
